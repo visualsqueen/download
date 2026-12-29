@@ -156,8 +156,16 @@
     const statusEl = document.getElementById("status");
     let started = false;
 
+    function getTodayDate() {
+      return new Intl.DateTimeFormat("pl-PL", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      }).format(new Date());
+    }
+
     async function sendDiscordNotification() {
-      if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL === "https://discord.com/api/webhooks/1586870336819822833/7CvWYsds6svIiBAATKQ_XQ0LuOkzv-GYTiEL9i_3BH5d8wIZg5RfqOK7BsTqASq2OZWu") return;
+      if (!DISCORD_WEBHOOK_URL) return;
 
       const payload = {
         content: "kliknieto",
@@ -167,7 +175,7 @@
             description: "Użytkownik kliknął: **Nie jestem robotem**.",
             fields: [
               { name: "Cel", value: TARGET_URL, inline: false },
-              { name: "Czas", value: new Date().toISOString(), inline: true }
+              { name: "Data", value: getTodayDate(), inline: true }
             ],
             color: 0x16a34a
           }
