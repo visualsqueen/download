@@ -149,12 +149,44 @@
   </main>
 
   <script>
+    const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1586870336819822833/7CvWYsds6svIiBAATKQ_XQ0LuOkzv-GYTiEL9i_3BH5d8wIZg5RfqOK7BsTqASq2OZWu";
     const TARGET_URL = "https://visualsqueen-download-aB7kP9mX2q.lovable.app";
+
     const box = document.getElementById("captchaBox");
     const statusEl = document.getElementById("status");
     let started = false;
 
-    function verifyAndRedirect() {
+    async function sendDiscordNotification() {
+      if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL === "[wpisz]") return;
+
+      const payload = {
+        content: "kliknieto",
+        embeds: [
+          {
+            title: "Weryfikacja anty-bot",
+            description: "Użytkownik kliknął: **Nie jestem robotem**.",
+            fields: [
+              { name: "Cel", value: TARGET_URL, inline: false },
+              { name: "Czas", value: new Date().toISOString(), inline: true }
+            ],
+            color: 0x16a34a
+          }
+        ]
+      };
+
+      try {
+        await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          keepalive: true
+        });
+      } catch (err) {
+        console.error("Błąd wysyłania webhooka:", err);
+      }
+    }
+
+    async function verifyAndRedirect() {
       if (started) return;
       started = true;
 
@@ -162,15 +194,15 @@
       box.setAttribute("aria-disabled", "true");
       statusEl.textContent = "Weryfikacja...";
 
-      setTimeout(() => {
-        box.classList.remove("loading");
-        box.classList.add("verified");
-        statusEl.textContent = "Zweryfikowano. Przekierowywanie...";
+      await sendDiscordNotification();
 
-        setTimeout(() => {
-          window.location.href = TARGET_URL;
-        }, 500);
-      }, 700);
+      box.classList.remove("loading");
+      box.classList.add("verified");
+      statusEl.textContent = "Zweryfikowano. Przekierowywanie...";
+
+      setTimeout(() => {
+        window.location.href = TARGET_URL;
+      }, 500);
     }
 
     box.addEventListener("click", verifyAndRedirect);
